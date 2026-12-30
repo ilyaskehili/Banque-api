@@ -2,9 +2,7 @@ package com.ilyas.banque_api.controller;
 
 import com.ilyas.banque_api.model.Compte;
 import com.ilyas.banque_api.repository.CompteRepository;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -24,5 +22,10 @@ public class CompteController {
     @GetMapping("/comptes/{id}")
     public Compte compteId(@PathVariable Long id) {
         return compteRepository.findById(id).orElse(null);
+    }
+
+    @PostMapping("/comptes")
+    public Compte creerCompte(@RequestBody Compte compte) {
+        return compteRepository.save(compte);
     }
 }
