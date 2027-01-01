@@ -4,6 +4,7 @@ import com.ilyas.banque_api.model.Compte;
 import com.ilyas.banque_api.repository.CompteRepository;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -34,5 +35,12 @@ public class CompteService {
         compteModifier.setCompteNom(compte.getCompteNom());
         compteModifier.setSolde(compte.getSolde());
         return compteRepository.save(compteModifier);
+    }
+
+    public Compte deposerCompte(Long id, BigDecimal montant) {
+        Compte deposeCompte = compteRepository.findById(id).orElse(null);
+        BigDecimal total = deposeCompte.getSolde().add(montant);
+        deposeCompte.setSolde(total);
+        return compteRepository.save(deposeCompte);
     }
 }
