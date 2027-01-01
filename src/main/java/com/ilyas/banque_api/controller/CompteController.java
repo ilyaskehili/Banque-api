@@ -3,6 +3,7 @@ package com.ilyas.banque_api.controller;
 import com.ilyas.banque_api.model.Compte;
 import com.ilyas.banque_api.service.CompteService;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class CompteController {
     }
 
     @PostMapping("/comptes")
-    public Compte creerCompte(@RequestBody Compte compte) {
+    public Compte creerCompte(@Valid@RequestBody Compte compte) {
         return compteService.creerCompte(compte);
     }
 
@@ -35,7 +36,7 @@ public class CompteController {
     }
 
     @PutMapping("/comptes/{id}")
-    public Compte modifierCompte(@PathVariable Long id,@RequestBody Compte compte) {
+    public Compte modifierCompte(@PathVariable Long id,@Valid @RequestBody Compte compte) {
         return compteService.modifierCompte(id, compte);
     }
 }
