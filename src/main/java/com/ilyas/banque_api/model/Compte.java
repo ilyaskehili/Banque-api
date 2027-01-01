@@ -27,17 +27,13 @@ public class Compte {
         return id;
     }
 
-    public String getCompteNom() {
-        return compteNom;
-    }
+    public String getCompteNom() {return compteNom; }
 
     public BigDecimal getSolde() {
         return solde;
     }
 
-    public void setCompteNom(String compteNom) {
-        this.compteNom = compteNom;
-    }
+    public void setCompteNom(String compteNom) {this.compteNom = compteNom; }
 
     public void setSolde(BigDecimal solde) {
         this.solde = solde;
