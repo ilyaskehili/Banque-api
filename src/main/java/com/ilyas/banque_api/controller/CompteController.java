@@ -1,45 +1,42 @@
 package com.ilyas.banque_api.controller;
 
 import com.ilyas.banque_api.model.Compte;
-import com.ilyas.banque_api.repository.CompteRepository;
+import com.ilyas.banque_api.service.CompteService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 public class CompteController {
-    private final CompteRepository compteRepository;
+    private final CompteService compteService;
 
-    public CompteController(CompteRepository compteRepository) {
-        this.compteRepository = compteRepository;
+    public CompteController(CompteService compteService ) {
+        this.compteService = compteService;
     }
 
     @GetMapping("/comptes")
     public List<Compte> tousLesComptes() {
-        return compteRepository.findAll();
+        return compteService.tousLesComptes();
     }
 
     @GetMapping("/comptes/{id}")
     public Compte trouverCompte(@PathVariable Long id) {
-        return compteRepository.findById(id).orElse(null);
+        return compteService.trouverCompte(id);
     }
 
     @PostMapping("/comptes")
     public Compte creerCompte(@RequestBody Compte compte) {
-        return compteRepository.save(compte);
+        return compteService.creerCompte(compte);
     }
 
     @DeleteMapping("/comptes/{id}")
     public void supprimerCompte(@PathVariable Long id) {
-        compteRepository.deleteById(id);
+        compteService.supprimerCompte(id);
     }
 
     @PutMapping("/comptes/{id}")
     public Compte modifierCompte(@PathVariable Long id,@RequestBody Compte compte) {
-        Compte compteModifier = compteRepository.findById(id).orElse(null);
-        compteModifier.setCompteNom(compte.getCompteNom());
-        compteModifier.setSolde(compte.getSolde());
-        return compteRepository.save(compteModifier);
+        return compteService.modifierCompte(id, compte);
     }
 }
 
